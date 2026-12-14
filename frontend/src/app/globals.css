@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f6f2;
+  --foreground: #101613;
+  --card: #ffffff;
+  --card-foreground: #101613;
+  --popover: #ffffff;
+  --popover-foreground: #101613;
+  --primary: #0c6653;
+  --primary-foreground: #ffffff;
+  --secondary: #efede5;
+  --secondary-foreground: #28322c;
+  --muted: #f0eee7;
+  --muted-foreground: #626a62;
+  --accent: #e2efe8;
+  --accent-foreground: #0a5847;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #e3e0d6;
+  --input: #d4d0c3;
+  --ring: #0c6653;
+  --sand: #f2ead9;
+  --sand-foreground: #3a3223;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0a0e0c;
+  --foreground: #edf2ee;
+  --card: #101713;
+  --card-foreground: #edf2ee;
+  --popover: #101713;
+  --popover-foreground: #edf2ee;
+  --primary: #43dcb8;
+  --primary-foreground: #03241c;
+  --secondary: #17211c;
+  --secondary-foreground: #dbe4de;
+  --muted: #141d18;
+  --muted-foreground: #97a49c;
+  --accent: #112d26;
+  --accent-foreground: #6ef0ce;
+  --destructive: #f97066;
+  --destructive-foreground: #2a0503;
+  --border: #1e2a24;
+  --input: #2b3932;
+  --ring: #43dcb8;
+  --sand: #171a12;
+  --sand-foreground: #e9e4d3;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sand: var(--sand);
+  --color-sand-foreground: var(--sand-foreground);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Editorial display type */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Layout helpers */
+.container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+/* Subtle dot grid used behind hero panels */
+.dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+/* Thin rule used to separate editorial sections */
+.hairline {
+  border-top: 1px solid var(--border);
+}
+
+/* Text balance for headings */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Hide scrollbar for horizontal chip rows */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
